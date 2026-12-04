@@ -1,0 +1,13 @@
+﻿
+> js-fundamentals@1.0.0 start
+> node src/index.js
+
+start
+done after 100ms
+CJS interop: add(2, 3) = 5
+retry: succeeded on attempt 3 (function calls: 3)
+withTimeout: Timed out after 20ms
+pool results: [10, 20, 30, 40]
+counter value: 6
+memoized square: 81, 81 (fn called once)
+queue results: [a, b], size: 0

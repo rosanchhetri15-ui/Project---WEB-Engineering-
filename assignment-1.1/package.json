@@ -1,0 +1,24 @@
+{
+  "name": "js-fundamentals",
+  "version": "1.0.0",
+  "description": "ITEX320 Assignment 1.1 - Advanced JavaScript (ES6+, async utilities, event loop lab)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "event-loop": "node src/event-loop.js",
+    "starvation": "node src/starvation.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "javascript",
+    "esm",
+    "event-loop",
+    "async",
+    "closures"
+  ],
+  "license": "MIT"
+}

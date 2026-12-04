@@ -1,0 +1,37 @@
+﻿
+> js-fundamentals@1.0.0 test
+> node --test
+
+Γ£ö withTimeout can be cancelled with an AbortSignal (13.3873ms)
+Γ£ö withTimeout rejects immediately when the signal is already aborted (1.4206ms)
+Γ£ö retry stops during backoff when the signal aborts (27.048ms)
+Γ£ö retry passes the signal to the task so in-flight work can be cancelled (16.2079ms)
+Γ£ö retry rejects an already-aborted signal without calling the task (0.8476ms)
+Γ£ö sleep can be cancelled with an AbortSignal (13.5949ms)
+Γ£ö sleep resolves after at least the requested delay (35.8422ms)
+Γ£ö retry succeeds after failures (29.5294ms)
+Γ£ö retry throws the last error after exhausting retries (16.6244ms)
+Γ£ö retry uses exponential backoff delays (85.6379ms)
+Γ£ö withTimeout rejects slow work (31.4926ms)
+Γ£ö withTimeout resolves fast work (15.8797ms)
+Γ£ö pool preserves order (32.4963ms)
+Γ£ö pool never exceeds the concurrency limit (48.9333ms)
+Γ£ö pool handles an empty task list (0.4182ms)
+Γ£ö makeCounter starts at zero by default and accepts a start value (1.1836ms)
+Γ£ö makeCounter inc/dec keep private state (0.2088ms)
+Γ£ö makeCounter instances are independent (1.2613ms)
+Γ£ö memoize only calls the function once per argument (0.2905ms)
+Γ£ö memoize uses Map key identity for object arguments (0.2701ms)
+Γ£ö TaskQueue runs tasks in insertion order and empties afterwards (29.1745ms)
+Γ£ö push is chainable (0.4438ms)
+Γ£ö TaskQueue counts instances with a static private field (0.2286ms)
+Γ£ö a failed task still leaves the queue drained (0.7112ms)
+Γ£ö tasks added during a run wait for the next runAll (0.2889ms)
+Γä╣ tests 25
+Γä╣ suites 0
+Γä╣ pass 25
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1164.2069
