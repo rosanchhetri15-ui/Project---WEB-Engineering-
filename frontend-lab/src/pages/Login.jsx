@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { Button } from '../components/ui/Button.jsx';
+import { Card } from '../components/ui/Card.jsx';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -21,45 +23,56 @@ export default function Login() {
 
   if (user) {
     return (
-      <section className="stack">
-        <p className="eyebrow">Account</p>
-        <h1>You are signed in</h1>
-        <p>Signed in as <strong>{user.name}</strong> ({user.email}).</p>
-        <p className="muted">Use the Logout button in the header to sign out.</p>
+      <section className="mx-auto max-w-lg space-y-4">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Account</p>
+        <h1 className="text-3xl font-bold tracking-tight text-fg">You are signed in</h1>
+        <Card className="space-y-3">
+          <p className="text-muted">
+            Signed in as <strong className="text-fg">{user.name}</strong> ({user.email}).
+          </p>
+          <p className="text-sm text-muted">Use the Logout button in the header to sign out.</p>
+        </Card>
       </section>
     );
   }
 
   return (
-    <section className="stack narrow">
-      <p className="eyebrow">Account</p>
-      <h1>Login</h1>
-      <p className="muted">
-        This is an auth stub using Context. In Unit 2 it will call <code>POST /auth/login</code>.
-      </p>
+    <section className="mx-auto max-w-lg space-y-6">
+      <div className="space-y-2">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Account</p>
+        <h1 className="text-3xl font-bold tracking-tight text-fg">Login</h1>
+        <p className="text-muted">
+          This is an auth stub using Context. In Unit 2 it will call{' '}
+          <code className="rounded bg-surface px-1.5 py-0.5 text-fg ring-1 ring-line">POST /auth/login</code>.
+        </p>
+      </div>
 
       {location.state?.from && (
-        <p className="notice" role="status">
-          You need to sign in before viewing <code>{location.state.from.pathname}</code>.
-        </p>
+        <div className="rounded-card border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-fg" role="status">
+          You need to sign in before viewing{' '}
+          <code className="rounded bg-bg/60 px-1.5 py-0.5">{location.state.from.pathname}</code>.
+        </div>
       )}
 
-      <form className="card stack" onSubmit={handleSubmit}>
-        <label className="field">
-          <span>Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.edu"
-            autoComplete="email"
-          />
-        </label>
-        <button className="btn" type="submit" disabled={status === 'loading'}>
-          {status === 'loading' ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+      <Card>
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          <label className="block space-y-2">
+            <span className="text-sm font-medium text-fg">Email</span>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.edu"
+              autoComplete="email"
+              className="w-full rounded-card border border-line bg-bg px-3 py-2.5 text-fg placeholder:text-muted/80 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            />
+          </label>
+          <Button type="submit" disabled={status === 'loading'} className="w-full sm:w-auto">
+            {status === 'loading' ? 'Signing in…' : 'Sign in'}
+          </Button>
+        </form>
+      </Card>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import UserCard from '../components/UserCard.jsx';
+import { Card } from '../components/ui/Card.jsx';
 import { USERS } from '../data/users.js';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 
@@ -25,40 +26,51 @@ export default function Users() {
   });
 
   return (
-    <section className="stack">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow">Directory</p>
-          <h1>Users</h1>
-          <p className="muted">
-            Hard-coded data for now. In Unit 2 this page will fetch from the <code>users-api</code>.
+    <section className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Directory</p>
+          <h1 className="text-3xl font-bold tracking-tight text-fg">Users</h1>
+          <p className="max-w-2xl text-muted">
+            Hard-coded data for now. In Unit 2 this page will fetch from the{' '}
+            <code className="rounded bg-surface px-1.5 py-0.5 text-fg ring-1 ring-line">users-api</code>.
           </p>
         </div>
-        <p className="muted small">Viewport: {viewportWidth}px (resize to see effect cleanup)</p>
+        <p className="text-sm text-muted">
+          Viewport: <span className="font-medium text-fg">{viewportWidth}px</span>
+        </p>
       </div>
 
-      <label className="field">
-        <span>Search users</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter by name, email, or role"
-          aria-label="Search users"
-        />
-      </label>
-      <p className="muted small">
-        Your search is saved with <code>useLocalStorage</code> and persists across refreshes.
-      </p>
+      <Card className="space-y-4">
+        <label className="block space-y-2">
+          <span className="text-sm font-medium text-fg">Search users</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter by name, email, or role"
+            aria-label="Search users"
+            className="w-full rounded-card border border-line bg-bg px-3 py-2.5 text-fg placeholder:text-muted/80 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+        </label>
+        <p className="text-sm text-muted">
+          Search is saved with <code className="rounded bg-bg px-1.5 py-0.5 text-fg">useLocalStorage</code> and persists across refreshes.
+          Resize the window to see the <code className="rounded bg-bg px-1.5 py-0.5 text-fg">useEffect</code> cleanup demo update.
+        </p>
+      </Card>
 
       {visibleUsers.length === 0 ? (
-        <p role="status">No users match “{query}”.</p>
+        <Card role="status" className="text-muted">
+          No users match “<span className="font-medium text-fg">{query}</span>”.
+        </Card>
       ) : (
-        <div className="grid two">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleUsers.map((user) => (
-            <UserCard key={user.id} user={user} />
+            <li key={user.id} className="min-w-0">
+              <UserCard user={user} />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   );
